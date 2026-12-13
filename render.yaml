@@ -1,0 +1,16 @@
+# Render Blueprint: one free Node web service (zero npm dependencies).
+services:
+  - type: web
+    name: ledgermind
+    runtime: node
+    plan: free
+    buildCommand: echo "no dependencies to install"
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MEKO_API_KEY
+        sync: false
+      - key: MEKO_DATAPACK_ID
+        sync: false
