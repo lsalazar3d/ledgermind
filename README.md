@@ -51,7 +51,7 @@ src/app.js                HTTP API + static UI;  api/index.js for Vercel
 public/                   chat + Memory Inspector UI
 seed/                     synthetic household scenario + knowledge base
 test/                     node:test suites
-docs/                     architecture, presentation outline, screenshots, demo run
+docs/                     architecture, presentation outline + deck (.pptx/.pdf), screenshots, demo run
 ```
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -59,6 +59,11 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 * The extractor is pattern-based. It covers the demo's phrasing and common variations in English and Spanish, not every possible sentence.
 * The offline sandbox imitates Meko's tools for local runs only. Meko-specific features (server-side extraction from conversations, self-learning to-dos, portal traces) need Meko Cloud.
 * Token numbers in the Metrics tab are estimates (~4 characters per token).
+
+## Presentation
+* 8-slide ContextCon deck: [docs/ledgermind-contextcon-v1.pptx](docs/ledgermind-contextcon-v1.pptx) (PowerPoint, with speaker notes)
+* PDF version: [docs/ledgermind-contextcon-v1.pdf](docs/ledgermind-contextcon-v1.pdf)
+* Slide outline: [docs/PRESENTATION.md](docs/PRESENTATION.md)
 
 ## License
 Apache-2.0 © 2026 AI Machine Solutions LLC
