@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LedgerMind · financial planning that remembers</title>
+<meta name="description" content="LedgerMind is a bilingual multi-agent financial-planning assistant that remembers your household across sessions, built on Meko as its context layer. Synthetic demo data.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">◆</span> LedgerMind <small>remembers your whole money story · en inglés y español</small></div>
+  <div class="actions">
+    <span id="backend" class="badge">…</span>
+    <button id="runDemo" class="primary">▶ Run 3-session demo</button>
+    <button id="reset">Reset sandbox</button>
+  </div>
+</header>
+<p class="disclaimer">Educational demo with a synthetic household. Not financial advice. Built for ContextCon: Remember Everything (Financial planning theme).</p>
+<main>
+  <section class="chat">
+    <div class="sessionbar">
+      <label>Session <select id="session"></select></label>
+      <label>Date <input id="date" type="date"></label>
+    </div>
+    <div id="chips" class="chips"></div>
+    <div id="messages" class="messages"></div>
+    <form id="composer"><textarea id="text" rows="3" placeholder="Tell LedgerMind about income, bills, debts, goals… or ask “What should we do with our extra money?” / “¿Cómo va nuestro plan?”"></textarea><button class="primary">Send</button></form>
+  </section>
+  <section class="inspector">
+    <nav id="tabs">
+      <button data-tab="memory" class="on">Memory</button><button data-tab="recall">Recall</button><button data-tab="trace">Trace</button><button data-tab="compare">With vs without memory</button><button data-tab="whatif">What-if</button><button data-tab="metrics">Metrics</button>
+    </nav>
+    <div id="panel-memory" class="panel on"></div>
+    <div id="panel-recall" class="panel"></div>
+    <div id="panel-trace" class="panel"></div>
+    <div id="panel-compare" class="panel"></div>
+    <div id="panel-whatif" class="panel"></div>
+    <div id="panel-metrics" class="panel"></div>
+  </section>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
