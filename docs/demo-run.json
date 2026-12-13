@@ -1,0 +1,105 @@
+{
+  "backend": "local-sandbox",
+  "generated": "2026-12-13T02:12:02.497Z",
+  "note": "token counts are estimates at ~4 characters per token",
+  "rows": [
+    {
+      "session": "session-1",
+      "date": "2026-10-05",
+      "lang": "en",
+      "intent": "inform",
+      "memory_writes": 12,
+      "rule": "",
+      "memory_context_tokens_est": 150,
+      "full_history_tokens_est": 0,
+      "ms": 27
+    },
+    {
+      "session": "session-1",
+      "date": "2026-10-05",
+      "lang": "en",
+      "intent": "plan",
+      "memory_writes": 0,
+      "rule": "starter fund met, high-interest debt remains",
+      "memory_context_tokens_est": 150,
+      "full_history_tokens_est": 331,
+      "ms": 7
+    },
+    {
+      "session": "session-2",
+      "date": "2026-11-09",
+      "lang": "es",
+      "intent": "inform",
+      "memory_writes": 2,
+      "rule": "",
+      "memory_context_tokens_est": 184,
+      "full_history_tokens_est": 561,
+      "ms": 4
+    },
+    {
+      "session": "session-2",
+      "date": "2026-11-09",
+      "lang": "es",
+      "intent": "plan",
+      "memory_writes": 0,
+      "rule": "starter fund met, high-interest debt remains",
+      "memory_context_tokens_est": 184,
+      "full_history_tokens_est": 649,
+      "ms": 3
+    },
+    {
+      "session": "session-3",
+      "date": "2026-12-12",
+      "lang": "en",
+      "intent": "inform",
+      "memory_writes": 3,
+      "rule": "",
+      "memory_context_tokens_est": 264,
+      "full_history_tokens_est": 898,
+      "ms": 4
+    },
+    {
+      "session": "session-3",
+      "date": "2026-12-12",
+      "lang": "en",
+      "intent": "plan",
+      "memory_writes": 0,
+      "rule": "resilience mode (baby expected)",
+      "memory_context_tokens_est": 264,
+      "full_history_tokens_est": 996,
+      "ms": 5
+    }
+  ],
+  "replies": [
+    {
+      "session": "session-1",
+      "input": "Hi, I'm Ana. Marco and I take home $4,600 a month from his salary, and my bookkeeping side business brings in about $900 a month. Rent is $1,650 a month due on the 1st. Car payment $385 a month. Groceries about $700 a month. Utilities and phone about $260 a month. We spend about $900 a month on gas, dining and everything else. We have a credit card with a $4,800 balance at 24.99% APR, minimum $120. Student loan balance $11,500 at 5.5% APR, minimum $140. We have $3,500 in savings. Our goal is to save $6,000 for a house down payment by December 2027. Please never suggest touching Marco's 401k.",
+      "reply": "Done, I've remembered:\nSaved: Income: household take-home pay about $4,600/month.\nSaved: Income: side business about $900/month (variable).\nSaved: Bill: Rent $1,650/month, due on day 1.\nSaved: Bill: Car payment $385/month.\nSaved: Bill: Groceries $700/month.\nSaved: Bill: Utilities and phone $260/month.\nSaved: Spending: Everyday variable spending (gas, dining, other) $900/month.\nSaved: Debt: Credit card balance $4,800 at 24.99% APR, minimum $120/month.\nSaved: Debt: Student loan balance $11,500 at 5.5% APR, minimum $140/month.\nSaved: Savings: $3,500 in cash savings (as of 2026-10-05).\nSaved: Goal: save $6,000 for house down payment by 2027-12-01.\nSaved: Guardrail: never suggest touching Marco's 401k."
+    },
+    {
+      "session": "session-1",
+      "input": "What should we do with our extra money each month?",
+      "reply": "Income $5,500/month, bills + minimums + spending $4,155, surplus $1,345/month.\n1. Optional: trimming everyday spending by 10% ($90/month) would add the same amount to the plan.\n2. Put $404/month into the emergency fund. Target: 3 months of essentials = $9,765 (you have $3,500; about 16 months to get there).\n3. Send an extra $941/month to the credit card (24.99% APR) using the avalanche method. All debts paid off in about 15 months (credit card in about 5); interest about $812 vs $8,543 paying minimums only.\n4. Goal \"house down payment\": needs $429/month to hit $6,000 by 2027-12-01. Not funded yet in this plan ($0/month). It can start getting money once high-interest debt is gone (about 2027-03-05) or the deadline moves.\nRespected your guardrails: never suggest touching Marco's 401k.\n(Educational only, not financial advice. Synthetic data.)"
+    },
+    {
+      "session": "session-2",
+      "input": "Hola, soy Ana otra vez. La renta subió a $1,800 al mes. Prefiero pagar primero la deuda con el interés más alto.",
+      "reply": "Listo, lo tengo en memoria:\nActualicé: Bill: Rent $1,800/month. (updated in session-2 (2026-11-09); was: Bill: Rent $1,650/month, due on day 1.)\nGuardé: Preference: pay the highest-interest debt first (avalanche method)."
+    },
+    {
+      "session": "session-2",
+      "input": "¿Cómo va nuestro plan?",
+      "reply": "Ingreso $5,500/mes, gastos y mínimos $4,305, sobrante $1,195/mes.\n1. La vivienda es el 32.7% del ingreso neto (arriba de la línea de alerta de ~30%). No hay que mudarse; ténganlo en cuenta antes de sumar gastos fijos.\n2. Opcional: recortar 10% del gasto diario ($90/mes) sumaría esa cantidad al plan.\n3. Aparten $359/mes al fondo de emergencia. Meta: 3 meses de gastos esenciales = $10,215 (tienen $3,500; unos 19 meses).\n4. Paguen $837/mes extra a la tarjeta de crédito (24.99% de interés) con el método avalancha. Todas las deudas pagadas en unos 16 meses; intereses de unos $890 contra $8,543 pagando solo mínimos.\n5. Meta \"house down payment\": necesita $462/mes para llegar a $6,000 antes de 2027-12-01. Todavía no tiene fondos en este plan ($0/mes). Puede empezar cuando se termine la deuda cara (aprox. 2027-05-09) o si mueven la fecha.\nRespeté sus reglas: never suggest touching Marco's 401k.\n(Educativo, no es asesoría financiera. Datos sintéticos.)"
+    },
+    {
+      "session": "session-3",
+      "input": "Big news: we're having a baby in March! Daycare will cost about $1,100 a month starting in June. Our car insurance renewal of $640 is due January 15.",
+      "reply": "Done, I've remembered:\nSaved: Life event: a baby is expected around 2027-03-01.\nSaved: Bill: Daycare $1,100/month, starting 2027-06-01.\nSaved: Deadline: Our car insurance renewal of $640 is due January 15 (due 2027-01-15)."
+    },
+    {
+      "session": "session-3",
+      "input": "Update our plan please.",
+      "reply": "Income $5,500/month, bills + minimums + spending $4,305, surplus $1,195/month.\n1. Housing is 32.7% of take-home pay (above the ~30% warning line). No action forced; keep it in mind before adding new fixed costs.\n2. Put $717/month into the emergency fund. Target: 6 months of essentials = $27,030 (you have $3,500; about 33 months to get there).\n3. Send an extra $478/month to the credit card (24.99% APR) using the avalanche method. All debts paid off in about 24 months (credit card in about 9); interest about $1,359 vs $8,543 paying minimums only.\n4. Daycare ($1,100/month) starts 2027-06-01, in about 6 months. After it starts, monthly surplus drops from $1,195 to $95. The plan is in resilience mode to build cash first.\n5. Goal \"house down payment\": needs $500/month to hit $6,000 by 2027-12-01. Not funded yet in this plan ($0/month). It can start getting money once high-interest debt is gone (about 2027-09-12) or the deadline moves.\nRespected your guardrails: never suggest touching Marco's 401k.\nReminders: Our car insurance renewal of $640 is due January 15 (due 2027-01-15). (in 34 days)\n(Educational only, not financial advice. Synthetic data.)"
+    }
+  ]
+}
