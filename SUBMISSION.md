@@ -101,17 +101,18 @@ Context per turn, estimated at about 4 characters per token: in session 3 the re
 ---
 
 ## Files
-* Code + README: `/workspace/mogul/contextcon-hackathon/` (README.md, LICENSE Apache-2.0)
+* Code + README: https://github.com/lsalazar3d/ledgermind (README.md, LICENSE Apache-2.0)
 * Architecture: `docs/ARCHITECTURE.md` · Presentation outline: `docs/PRESENTATION.md` · Screenshots: `docs/*.png` · Demo run: `docs/demo-run.json`
+* Presentation (8 slides): [`docs/ledgermind-contextcon-v1.pptx`](docs/ledgermind-contextcon-v1.pptx) · PDF: [`docs/ledgermind-contextcon-v1.pdf`](docs/ledgermind-contextcon-v1.pdf)
 
 ## What's done vs. what's left
 Done: working app, Memory Inspector, 20 passing tests, Meko MCP client (tested against a mock MCP server), offline sandbox, docs, screenshots.
-Not done yet: (a) a live run against **real** Meko Cloud (needs a Meko account + API key); (b) a public demo URL (the Vercel team `cdl-compare` is at its 200-project Hobby limit); (c) GitHub repo, video and slide file.
+Not done yet: (a) a live run against **real** Meko Cloud (needs a Meko account + API key); (b) a public demo URL (the Vercel team `cdl-compare` is at its 200-project Hobby limit); (c) the demo video. The public GitHub repo (https://github.com/lsalazar3d/ledgermind) and the 8-slide presentation (`docs/ledgermind-contextcon-v1.pptx` / `.pdf`) are done.
 
 ## Minimal checklist for Luis
 1. **HackerEarth:** sign in and click *Register* on the ContextCon page (free).
 2. **Meko:** create a free Meko account (link in the page FAQ). In the portal, go to Settings → API Keys and create a key. Don't paste it in chat: either set it yourself as `MEKO_API_KEY`, or give it through the secure form so I can run `npm run meko:setup` and the 3-session demo against Meko Cloud.
 3. **Demo URL:** pick one: (a) let me reuse or remove one unused project in the `cdl-compare` Vercel team so I can deploy, (b) deploy from the GitHub repo to a free host, or (c) another free Vercel account.
 4. **GitHub:** OK a public repo (name suggestion: `ledgermind`) under your account and I'll prepare the push.
-5. **Video:** record the 2-minute script above (screen recording + voice) and upload it unlisted on YouTube. Approve the presentation, which I can build from `docs/PRESENTATION.md` as slides.
+5. **Video:** record the 2-minute script above (screen recording + voice) and upload it unlisted on YouTube. Review the presentation: `docs/ledgermind-contextcon-v1.pptx` (PDF: `docs/ledgermind-contextcon-v1.pdf`).
 6. **Submit:** HackerEarth → Submit Now → theme *Financial planning* → video URL, presentation, demo link, repo URL, docs → **Publish Now** before Jan 17, 2027, 12:30 PM ET.
