@@ -1,0 +1,29 @@
+:root{--bg:#0f1419;--card:#171e26;--line:#2a3440;--ink:#e7edf3;--mute:#93a1b0;--acc:#4fd1a5;--acc2:#7aa7ff;--warn:#ffb454;--bad:#ff6b6b;--ep:#c792ea;--se:#4fd1a5;--pr:#7aa7ff;--te:#ffb454}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px}.brand small{font-weight:400;color:var(--mute);font-size:12px;margin-left:8px}.logo{color:var(--acc)}
+.actions{display:flex;gap:8px;align-items:center}.badge{font-size:12px;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.disclaimer{margin:6px 18px;color:var(--mute);font-size:12px}
+button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit}button:hover{border-color:var(--acc2)}button.primary{background:var(--acc);color:#04241a;border-color:var(--acc);font-weight:600}
+main{display:grid;grid-template-columns:minmax(340px,1fr) minmax(420px,1.25fr);gap:14px;padding:10px 18px 24px;height:calc(100vh - 110px)}
+@media(max-width:900px){main{grid-template-columns:1fr;height:auto}}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0}
+.sessionbar{display:flex;gap:10px;padding:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}select,input,textarea{background:#0c1116;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px;font:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px}.chips button{font-size:12px;max-width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.messages{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:10px}
+.msg{padding:9px 11px;border-radius:10px;white-space:pre-wrap;max-width:95%}.msg.user{align-self:flex-end;background:#1f2c3a}.msg.bot{background:#132a22;border:1px solid #1f4a3b}
+.msg .meta{font-size:11px;color:var(--mute);margin-bottom:4px}.recs{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.rec{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#0f1a15;white-space:normal}.rec .row{display:flex;gap:6px;margin-top:4px}.rec button{font-size:11px;padding:2px 7px}
+form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}form textarea{flex:1;resize:vertical}
+nav{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}nav button.on{border-color:var(--acc);color:var(--acc)}
+.panel{display:none;overflow:auto;padding:10px;flex:1}.panel.on{display:block}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:1200px){.tiers{grid-template-columns:1fr}}
+.tier h3{margin:4px 0 6px;font-size:13px}.tier.episodic h3{color:var(--ep)}.tier.semantic h3{color:var(--se)}.tier.procedural h3{color:var(--pr)}.tier.temporal h3{color:var(--te)}
+.tier p.hint{margin:0 0 6px;color:var(--mute);font-size:11px}
+.mem{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:12.5px;transition:box-shadow .3s}.mem.hl{box-shadow:0 0 0 2px var(--warn)}.mem.new{box-shadow:0 0 0 2px var(--acc)}
+.mem .tags{color:var(--mute);font-size:11px}.mem .row{display:flex;gap:6px;margin-top:4px}.mem button{font-size:11px;padding:1px 6px}
+.step{border-left:3px solid var(--acc2);padding:4px 8px;margin:6px 0;background:#121a22;border-radius:0 6px 6px 0}.step h4{margin:0 0 4px;font-size:12.5px}
+.hit{font-size:12px;margin:3px 0}.score{display:inline-block;min-width:44px;color:var(--warn);font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.box{border:1px solid var(--line);border-radius:8px;padding:8px;white-space:pre-wrap;font-size:12.5px}.box h3{margin:0 0 6px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}td,th{border-bottom:1px solid var(--line);padding:5px;text-align:left}th{color:var(--mute);font-weight:500}
+.muted{color:var(--mute)}code{font-size:11.5px;color:var(--acc2)}
