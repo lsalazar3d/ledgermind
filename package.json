@@ -1,0 +1,18 @@
+{
+  "name": "ledgermind",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "LedgerMind: a bilingual (EN/ES) multi-agent financial-planning assistant that remembers across sessions, built on Meko as its context layer.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "demo": "node scripts/demo-sessions.js",
+    "meko:setup": "node scripts/meko-setup.js",
+    "check": "node scripts/check-ui.js"
+  },
+  "license": "Apache-2.0"
+}
