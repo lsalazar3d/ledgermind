@@ -2,12 +2,12 @@
 // Every step is written to a trace that the Memory Inspector shows and that is saved in Meko
 // (conversation_add_message reasoning/plan/metadata), so any recommendation can be explained later.
 import { extractFacts, detectIntent } from "./extract.js";
-import { MemoryManager } from "./memory.js";
+import { MemoryManager, ownerOf, agentName } from "./memory.js";
 import { buildProfile, runAgents } from "./agents/planner.js";
 import { detectLang, estimateTokens } from "./textutil.js";
 import { polish } from "./llm.js";
 
-const AGENT = { coordinator: "ledgermind-coordinator", budget: "ledgermind-budget", debt: "ledgermind-debt", savings: "ledgermind-savings", goals: "ledgermind-goals" };
+const AGENT = { coordinator: "ledgermind-coordinator", budget: "ledgermind-budget", debt: "ledgermind-debt", savings: "ledgermind-savings", goals: "ledgermind-goals", reminders: "ledgermind-reminders" };
 
 export class LedgerMind {
   constructor(ctx, { env = process.env } = {}) { this.ctx = ctx; this.mem = new MemoryManager(ctx); this.env = env; this.traces = []; this.convs = {}; this.turnLog = []; }
@@ -21,14 +21,15 @@ export class LedgerMind {
   }
 
   kbSearch() {
-    return async (q) => { const r = await this.ctx.callTool("knowledgebase_search", { query: q, limit: 3, agent_id: AGENT.coordinator }); return r.results || r.data?.results || []; };
+    return async (q) => { const r = await this.ctx.callTool("knowledgebase_search", { query: q, limit: 3, agent_id: AGENT.coordinator }); const res = r.results || r.data?.results || []; return (Array.isArray(res) ? res : []).map(h => ({ ...h, content: h.content ?? h.chunk_text ?? h.text ?? "" })); };
   }
 
   /** Plan from memory (memoryEnabled) or from this message alone (the "no memory" baseline). */
-  async plan({ asOf, extraFacts = [], memoryEnabled = true, overrides = null }) {
-    const memories = memoryEnabled ? await this.mem.all() : extraFacts.map((f, i) => ({ id: "unsaved_" + i, text: f.text, meta: f }));
+  async plan({ asOf, extraFacts = [], memoryEnabled = true, overrides = null, shared = true }) {
+    let memories = memoryEnabled ? await this.mem.all() : extraFacts.map((f, i) => ({ id: "unsaved_" + i, text: f.text, meta: f }));
     let profile = buildProfile(memories, asOf);
     if (overrides) profile = overrides(structuredClone(profile));
+    if (memoryEnabled && !shared) return { profile, result: await this.siloedPlan(memories, asOf) };
     return { profile, result: await runAgents(profile, this.kbSearch()) };
   }
 
@@ -60,6 +61,9 @@ export class LedgerMind {
       const { profile, result } = await this.plan({ asOf: date, extraFacts: facts, memoryEnabled });
       planOut = result;
       trace.steps.push({ step: "agents", agents: Object.keys(AGENT).filter(a => a !== "coordinator"), allocation: result.allocation, details: result.agents, guardrails: result.guardrails });
+      const reuse = annotateReuse(result.recs, await this.mem.all());
+      trace.steps.push({ step: "shared_memory", ...reuse.summary });
+      trace.reuse = reuse.byRec;
       trace.recs = result.recs; trace.reminders = result.reminders; trace.profileSize = { incomes: profile.incomes.length, bills: profile.bills.length, debts: profile.debts.length, goals: profile.goals.length };
       draft = renderPlan(result, lang, ops);
     } else {
@@ -80,8 +84,8 @@ export class LedgerMind {
 
     // 7. Persist: conversation turn (episodic) with reasoning + plan + trace; decision episode; plan artifact.
     if (memoryEnabled) {
-      const reasoning = planOut ? "Allocation rule: " + (planOut.allocation?.rule || "n/a") + ". Recommendations cite memory ids and knowledge chunks in metadata.trace." : "Stored/updated facts: " + ops.map(o => o.op + " " + o.key).join(", ");
-      const msg = await this.ctx.callTool("conversation_add_message", { conversation_id: convId, input: text, output: reply, agent_id: AGENT.coordinator, reasoning, plan: (planOut?.recs || []).map(r => r.id), metadata: { trace_id: trace.id, recs: (planOut?.recs || []).map(r => ({ id: r.id, evidence: r.evidence })) }, seed: trace.id });
+      const reasoning = planOut ? "Allocation rule: " + (planOut.allocation?.rule || "n/a") + ". Recommendations cite memory ids and knowledge chunks in metadata.trace. " + reuseSentence(trace.reuse) : "Coordinator routed facts to owner agents. Stored/updated facts: " + ops.map(o => o.op + " " + o.key + (o.learned_by ? " by " + o.learned_by : "")).join(", ");
+      const msg = await this.ctx.callTool("conversation_add_message", { conversation_id: convId, input: text, output: reply, agent_id: AGENT.coordinator, reasoning, plan: (planOut?.recs || []).map(r => r.id), metadata: { trace_id: trace.id, decided_by: planOut ? [...new Set((planOut.recs || []).map(r => agentName(r.agent)))] : [AGENT.coordinator], reuse: trace.reuse || null, memory_writes: ops.map(o => ({ op: o.op, key: o.key, learned_by: o.learned_by || null })), recs: (planOut?.recs || []).map(r => ({ id: r.id, agent: agentName(r.agent), evidence: r.evidence })) }, seed: trace.id });
       trace.message_id = msg.message_id || null;
       if (planOut && planOut.allocation) {
         const ep = await this.mem.addEpisode(sessionId + " (" + date + "): plan " + planOut.allocation.rule + "; emergency " + planOut.allocation.emergency + ", debt " + planOut.allocation.debt + ", goals " + planOut.allocation.goals + " per month.", { session: sessionId, date, allocation: planOut.allocation }, convId);
@@ -95,6 +99,22 @@ export class LedgerMind {
     return trace;
   }
 
+  /** No shared memory: run the planner once per specialist on only the memories that specialist learned,
+   *  then keep each specialist's own recommendations, warnings and reminders. */
+  async siloedPlan(memories, asOf) {
+    const merged = { totals: null, agents: {}, recs: [], warnings: [], reminders: [], guardrails: [], allocation: null, silos: {} };
+    for (const agent of ["budget", "debt", "savings", "goals", "reminders"]) {
+      const own = siloMemories(memories, agent);
+      const { result } = { result: await runAgents(buildProfile(own, asOf), this.kbSearch()) };
+      merged.silos[agent] = { memories_visible: own.length, recs: result.recs.filter(r => r.agent === agent).map(r => r.id) };
+      merged.recs.push(...result.recs.filter(r => r.agent === agent));
+      if (agent === "budget") { merged.totals = result.totals; merged.warnings.push(...result.warnings); merged.guardrails.push(...result.guardrails); }
+      if (agent === "savings") merged.allocation = result.allocation;
+      if (agent === "reminders") merged.reminders.push(...result.reminders);
+    }
+    return merged;
+  }
+
   async feedback({ recId, accepted, sessionId, date, note }) {
     const convId = await this.conversation(sessionId);
     const kind = recId.split(":")[1];
@@ -105,11 +125,15 @@ export class LedgerMind {
 }
 
 function summarizeBuckets(r) {
-  const pick = (b, f) => ({ status: b?.status || "n/a", hits: (b?.results || []).slice(0, 5).map(f) });
+  // Sandbox: {memory: {results: []}}; real Meko: {results: {memory: [], knowledge_base: [], conversation: {hits: []}}}.
+  const root = r?.results && !Array.isArray(r.results) ? r.results : (r || {});
+  const arr = (b) => Array.isArray(b) ? b : (b?.results || b?.hits || []);
+  const pick = (b, f) => ({ status: b?.status || (r?.results ? "ok" : "n/a"), hits: arr(b).slice(0, 5).map(f) });
   return {
-    memory: pick(r.memory, h => ({ id: h.id, score: h.score, text: String(h.memory || h.text || "").replace(/\s*⟦LM.*$/s, "").slice(0, 160) })),
-    knowledge_base: pick(r.knowledge_base, h => ({ id: h.chunk_id || h.document_id, score: h.score, text: String(h.content || "").slice(0, 120) })),
-    conversation: pick(r.conversation, h => ({ id: h.id, session: h.session_id, score: h.score, text: String(h.text || "").slice(0, 120) })),
+    memory: pick(root.memory, h => ({ id: h.id, score: h.score, learned_by: h.agent_id || h.metadata?.learned_by || null, text: String(h.memory || h.text || "").replace(/\s*⟦LM.*$/s, "").slice(0, 160) })),
+    knowledge_base: pick(root.knowledge_base, h => ({ id: h.chunk_id || h.document_id || h.id, score: h.score, text: String(h.content || h.chunk_text || "").slice(0, 120) })),
+    conversation: pick(root.conversation, h => ({ id: h.id, session: h.session_id, score: h.score, text: String(h.text || h.content || "").slice(0, 120) })),
+    token_savings: r?.token_savings || null,
   };
 }
 
@@ -132,3 +156,33 @@ export function renderPlan(r, lang, ops) {
   return out.join("\n");
 }
 const usd = (x) => "$" + Math.round(x).toLocaleString("en-US");
+
+// ---- Shared-memory attribution -------------------------------------------------------------
+
+/** For each recommendation, list the evidence memories and which agent learned each one. */
+export function annotateReuse(recs = [], memories = []) {
+  const byId = new Map(memories.map(m => [m.id, m]));
+  const byRec = {}; let cross = 0, total = 0; const pairs = new Set();
+  for (const r of recs) {
+    const user = agentName(r.agent);
+    const ids = (r.evidence?.memories || []).map(x => typeof x === "string" ? x : x?.id).filter(Boolean);
+    const ev = ids.map(id => { const m = byId.get(id); return { id, learned_by: m?.learned_by || m?.meta?.learned_by || null, session: m?.meta?.source || null, text: m?.text?.slice(0, 120) || null }; });
+    const fromOthers = ev.filter(e => e.learned_by && e.learned_by !== user);
+    cross += fromOthers.length; total += ev.length;
+    for (const e of fromOthers) pairs.add(e.learned_by + " -> " + user);
+    byRec[r.id] = { decided_by: user, evidence: ev, reused_from_other_agents: fromOthers.length };
+  }
+  return { byRec, summary: { evidence_memories: total, reused_from_other_agents: cross, handoffs: [...pairs].sort() } };
+}
+
+function reuseSentence(byRec) {
+  if (!byRec) return "";
+  const parts = Object.entries(byRec).filter(([, v]) => v.reused_from_other_agents).map(([id, v]) => id + " (" + v.decided_by + ") reused " + v.reused_from_other_agents + " memories learned by " + [...new Set(v.evidence.filter(e => e.learned_by && e.learned_by !== v.decided_by).map(e => e.learned_by + (e.session ? " in " + e.session : "")))].join(", "));
+  return parts.length ? "Shared memory: " + parts.join("; ") + "." : "";
+}
+
+/** Without shared memory, each specialist only knows the facts it learned itself (its own silo). */
+export function siloMemories(memories, agent) {
+  return agent ? memories.filter(m => (m.learned_by || m.meta?.learned_by) === agentName(agent)) : memories;
+}
+export { AGENT as AGENTS, ownerOf, agentName };

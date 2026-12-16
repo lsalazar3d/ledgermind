@@ -1,6 +1,8 @@
 {
-  "backend": "local-sandbox",
-  "generated": "2026-12-13T02:12:02.497Z",
+  "backend": "meko-local",
+  "meko_url": "http://127.0.0.1:7777/mcp",
+  "datapack_id": "f90dbadb-1b9c-48ab-a866-8fd0d003c8da",
+  "generated": "2026-12-16T06:52:21.644Z",
   "note": "token counts are estimates at ~4 characters per token",
   "rows": [
     {
@@ -12,7 +14,7 @@
       "rule": "",
       "memory_context_tokens_est": 150,
       "full_history_tokens_est": 0,
-      "ms": 27
+      "ms": 710
     },
     {
       "session": "session-1",
@@ -23,7 +25,7 @@
       "rule": "starter fund met, high-interest debt remains",
       "memory_context_tokens_est": 150,
       "full_history_tokens_est": 331,
-      "ms": 7
+      "ms": 927
     },
     {
       "session": "session-2",
@@ -34,7 +36,7 @@
       "rule": "",
       "memory_context_tokens_est": 184,
       "full_history_tokens_est": 561,
-      "ms": 4
+      "ms": 469
     },
     {
       "session": "session-2",
@@ -45,7 +47,7 @@
       "rule": "starter fund met, high-interest debt remains",
       "memory_context_tokens_est": 184,
       "full_history_tokens_est": 649,
-      "ms": 3
+      "ms": 1046
     },
     {
       "session": "session-3",
@@ -56,7 +58,7 @@
       "rule": "",
       "memory_context_tokens_est": 264,
       "full_history_tokens_est": 898,
-      "ms": 4
+      "ms": 367
     },
     {
       "session": "session-3",
@@ -67,7 +69,7 @@
       "rule": "resilience mode (baby expected)",
       "memory_context_tokens_est": 264,
       "full_history_tokens_est": 996,
-      "ms": 5
+      "ms": 1429
     }
   ],
   "replies": [
@@ -101,5 +103,949 @@
       "input": "Update our plan please.",
       "reply": "Income $5,500/month, bills + minimums + spending $4,305, surplus $1,195/month.\n1. Housing is 32.7% of take-home pay (above the ~30% warning line). No action forced; keep it in mind before adding new fixed costs.\n2. Put $717/month into the emergency fund. Target: 6 months of essentials = $27,030 (you have $3,500; about 33 months to get there).\n3. Send an extra $478/month to the credit card (24.99% APR) using the avalanche method. All debts paid off in about 24 months (credit card in about 9); interest about $1,359 vs $8,543 paying minimums only.\n4. Daycare ($1,100/month) starts 2027-06-01, in about 6 months. After it starts, monthly surplus drops from $1,195 to $95. The plan is in resilience mode to build cash first.\n5. Goal \"house down payment\": needs $500/month to hit $6,000 by 2027-12-01. Not funded yet in this plan ($0/month). It can start getting money once high-interest debt is gone (about 2027-09-12) or the deadline moves.\nRespected your guardrails: never suggest touching Marco's 401k.\nReminders: Our car insurance renewal of $640 is due January 15 (due 2027-01-15). (in 34 days)\n(Educational only, not financial advice. Synthetic data.)"
     }
-  ]
+  ],
+  "sharedMemoryView": {
+    "backend": "meko-local",
+    "total": 20,
+    "by_agent": {
+      "ledgermind-coordinator": [
+        {
+          "id": "5c19cdf6-3c86-4b35-b07e-2e197a4a9517",
+          "tier": "episodic",
+          "kind": "decision",
+          "text": "session-3 (2026-12-12): plan resilience mode (baby expected); emergency 717, debt 478, goals 0 per month.",
+          "learned_in": null,
+          "updated_by": [],
+          "reused_by": []
+        },
+        {
+          "id": "0531290a-e422-4129-acda-c090da6afedb",
+          "tier": "episodic",
+          "kind": "decision",
+          "text": "session-2 (2026-11-09): plan starter fund met, high-interest debt remains; emergency 359, debt 837, goals 0 per month.",
+          "learned_in": null,
+          "updated_by": [],
+          "reused_by": []
+        },
+        {
+          "id": "a1821512-6097-4bcf-8582-ff3bf51676f9",
+          "tier": "episodic",
+          "kind": "decision",
+          "text": "session-1 (2026-10-05): plan starter fund met, high-interest debt remains; emergency 404, debt 941, goals 0 per month.",
+          "learned_in": null,
+          "updated_by": [],
+          "reused_by": []
+        }
+      ],
+      "ledgermind-reminders": [
+        {
+          "id": "3603db85-b242-415a-bc5e-5fca0f2b73e0",
+          "tier": "temporal",
+          "kind": "deadline",
+          "text": "Deadline: Our car insurance renewal of $640 is due January 15 (due 2027-01-15).",
+          "learned_in": "session-3 (2026-12-12)",
+          "updated_by": [],
+          "reused_by": []
+        }
+      ],
+      "ledgermind-budget": [
+        {
+          "id": "06597fa1-5e5b-4b99-8b41-ce0590f1a1d2",
+          "tier": "semantic",
+          "kind": "bill",
+          "text": "Bill: Daycare $1,100/month, starting 2027-06-01.",
+          "learned_in": "session-3 (2026-12-12)",
+          "updated_by": [],
+          "reused_by": [
+            "ledgermind-savings"
+          ]
+        },
+        {
+          "id": "76d0c224-878b-400f-b23b-e83f82a08b3e",
+          "tier": "procedural",
+          "kind": "learning",
+          "text": "Learning: household rejected 'budget:trim-variable' — ya recortamos todo lo que se podía. Do not suggest it again unless circumstances change.",
+          "learned_in": "session-2 (2026-11-09)",
+          "updated_by": [],
+          "reused_by": []
+        },
+        {
+          "id": "179b2e41-2653-4398-903e-426123198181",
+          "tier": "procedural",
+          "kind": "rule",
+          "text": "Guardrail: never suggest touching Marco's 401k.",
+          "learned_in": "session-1 (2026-10-05)",
+          "updated_by": [],
+          "reused_by": []
+        },
+        {
+          "id": "0bda45f0-22f0-4850-8d8e-1a8e173eb75b",
+          "tier": "semantic",
+          "kind": "spending",
+          "text": "Spending: Everyday variable spending (gas, dining, other) $900/month.",
+          "learned_in": "session-1 (2026-10-05)",
+          "updated_by": [],
+          "reused_by": []
+        },
+        {
+          "id": "24d0387a-fdf3-47fb-a014-9c7f2863f6a7",
+          "tier": "semantic",
+          "kind": "bill",
+          "text": "Bill: Utilities and phone $260/month.",
+          "learned_in": "session-1 (2026-10-05)",
+          "updated_by": [],
+          "reused_by": [
+            "ledgermind-savings"
+          ]
+        },
+        {
+          "id": "fbdd82ba-9a63-45ee-b902-f37722685c18",
+          "tier": "semantic",
+          "kind": "bill",
+          "text": "Bill: Groceries $700/month.",
+          "learned_in": "session-1 (2026-10-05)",
+          "updated_by": [],
+          "reused_by": [
+            "ledgermind-savings"
+          ]
+        },
+        {
+          "id": "b639c7c6-d38d-4c9b-bbe4-a46e49742cc4",
+          "tier": "semantic",
+          "kind": "bill",
+          "text": "Bill: Car payment $385/month.",
+          "learned_in": "session-1 (2026-10-05)",
+          "updated_by": [],
+          "reused_by": [
+            "ledgermind-savings"
+          ]
+        },
+        {
+          "id": "8ca8161b-3ed0-47f1-a701-2198d98c9126",
+          "tier": "semantic",
+          "kind": "bill",
+          "text": "Bill: Rent $1,800/month. (updated in session-2 (2026-11-09); was: Bill: Rent $1,650/month, due on day 1.)",
+          "learned_in": "session-2 (2026-11-09)",
+          "updated_by": [
+            "ledgermind-budget"
+          ],
+          "reused_by": [
+            "ledgermind-savings"
+          ]
+        },
+        {
+          "id": "4a31a24f-1c1e-45f1-92cc-5671d570cce2",
+          "tier": "semantic",
+          "kind": "income",
+          "text": "Income: side business about $900/month (variable).",
+          "learned_in": "session-1 (2026-10-05)",
+          "updated_by": [],
+          "reused_by": [
+            "ledgermind-savings"
+          ]
+        },
+        {
+          "id": "a08b40f4-7446-4945-b66a-7e5c05f05f9b",
+          "tier": "semantic",
+          "kind": "income",
+          "text": "Income: household take-home pay about $4,600/month.",
+          "learned_in": "session-1 (2026-10-05)",
+          "updated_by": [],
+          "reused_by": [
+            "ledgermind-savings"
+          ]
+        }
+      ],
+      "ledgermind-savings": [
+        {
+          "id": "c32feaf6-3b35-4df8-b7d1-d93d9a6b0e26",
+          "tier": "semantic",
+          "kind": "event",
+          "text": "Life event: a baby is expected around 2027-03-01.",
+          "learned_in": "session-3 (2026-12-12)",
+          "updated_by": [],
+          "reused_by": []
+        },
+        {
+          "id": "60e75355-db50-41b7-9896-280361a76b38",
+          "tier": "semantic",
+          "kind": "savings",
+          "text": "Savings: $3,500 in cash savings (as of 2026-10-05).",
+          "learned_in": "session-1 (2026-10-05)",
+          "updated_by": [],
+          "reused_by": []
+        }
+      ],
+      "ledgermind-debt": [
+        {
+          "id": "7a8708fb-ad9c-4997-9565-a3cb3c620a4b",
+          "tier": "procedural",
+          "kind": "preference",
+          "text": "Preference: pay the highest-interest debt first (avalanche method).",
+          "learned_in": "session-2 (2026-11-09)",
+          "updated_by": [],
+          "reused_by": []
+        },
+        {
+          "id": "a398bc25-ae98-4c65-af57-e2b4f9097c38",
+          "tier": "semantic",
+          "kind": "debt",
+          "text": "Debt: Student loan balance $11,500 at 5.5% APR, minimum $140/month.",
+          "learned_in": "session-1 (2026-10-05)",
+          "updated_by": [],
+          "reused_by": [
+            "ledgermind-savings"
+          ]
+        },
+        {
+          "id": "69643f07-256f-43de-a634-200bd0b0cc4c",
+          "tier": "semantic",
+          "kind": "debt",
+          "text": "Debt: Credit card balance $4,800 at 24.99% APR, minimum $120/month.",
+          "learned_in": "session-1 (2026-10-05)",
+          "updated_by": [],
+          "reused_by": [
+            "ledgermind-savings"
+          ]
+        }
+      ],
+      "ledgermind-goals": [
+        {
+          "id": "6b0021f4-01d0-4aa1-9425-9cb870ae34cd",
+          "tier": "semantic",
+          "kind": "goal",
+          "text": "Goal: save $6,000 for house down payment by 2027-12-01.",
+          "learned_in": "session-1 (2026-10-05)",
+          "updated_by": [],
+          "reused_by": []
+        }
+      ]
+    }
+  },
+  "sharedMemoryComparison": {
+    "asOf": "2026-12-12",
+    "withSharedMemory": {
+      "allocation": {
+        "emergency": 717,
+        "debt": 478,
+        "goals": 0,
+        "rule": "resilience mode (baby expected)"
+      },
+      "totals": {
+        "income": 5500,
+        "bills": 3145,
+        "spending": 900,
+        "mins": 260,
+        "future": 1100,
+        "surplus": 1195,
+        "essentials": 3405,
+        "essentialsForward": 4505,
+        "futureSurplus": 95
+      },
+      "recommendations": [
+        {
+          "id": "budget:housing-check",
+          "agent": "budget",
+          "text": "Housing is 32.7% of take-home pay (above the ~30% warning line). No action forced; keep it in mind before adding new fixed costs."
+        },
+        {
+          "id": "savings:emergency-fund",
+          "agent": "savings",
+          "text": "Put $717/month into the emergency fund. Target: 6 months of essentials = $27,030 (you have $3,500; about 33 months to get there)."
+        },
+        {
+          "id": "debt:extra-payment",
+          "agent": "debt",
+          "text": "Send an extra $478/month to the credit card (24.99% APR) using the avalanche method. All debts paid off in about 24 months (credit card in about 9); interest about $1,359 vs $8,543 paying minimums only."
+        },
+        {
+          "id": "savings:prefund-daycare",
+          "agent": "savings",
+          "text": "Daycare ($1,100/month) starts 2027-06-01, in about 6 months. After it starts, monthly surplus drops from $1,195 to $95. The plan is in resilience mode to build cash first."
+        },
+        {
+          "id": "goals:house-down-payment",
+          "agent": "goals",
+          "text": "Goal \"house down payment\": needs $500/month to hit $6,000 by 2027-12-01. Not funded yet in this plan ($0/month). It can start getting money once high-interest debt is gone (about 2027-09-12) or the deadline moves."
+        }
+      ],
+      "reminders": [
+        "Our car insurance renewal of $640 is due January 15 (due 2027-01-15). (in 34 days)",
+        "Rent $1,800 is due on day 1 each month."
+      ]
+    },
+    "withoutSharedMemory": {
+      "totals": {
+        "income": 5500,
+        "bills": 3145,
+        "spending": 900,
+        "mins": 0,
+        "future": 1100,
+        "surplus": 1455,
+        "essentials": 3145,
+        "essentialsForward": 4245,
+        "futureSurplus": 355
+      },
+      "recommendations": [
+        {
+          "id": "budget:housing-check",
+          "agent": "budget",
+          "text": "Housing is 32.7% of take-home pay (above the ~30% warning line). No action forced; keep it in mind before adding new fixed costs."
+        }
+      ],
+      "reminders": [],
+      "silos": {
+        "budget": {
+          "memories_visible": 10,
+          "recs": [
+            "budget:housing-check"
+          ]
+        },
+        "debt": {
+          "memories_visible": 3,
+          "recs": []
+        },
+        "savings": {
+          "memories_visible": 2,
+          "recs": []
+        },
+        "goals": {
+          "memories_visible": 1,
+          "recs": []
+        },
+        "reminders": {
+          "memories_visible": 1,
+          "recs": []
+        }
+      }
+    },
+    "reuse": {
+      "evidence_memories": 22,
+      "reused_from_other_agents": 12,
+      "handoffs": [
+        "ledgermind-budget -> ledgermind-savings",
+        "ledgermind-debt -> ledgermind-savings"
+      ]
+    },
+    "reuseByRecommendation": {
+      "budget:housing-check": {
+        "decided_by": "ledgermind-budget",
+        "evidence": [
+          {
+            "id": "8ca8161b-3ed0-47f1-a701-2198d98c9126",
+            "learned_by": "ledgermind-budget",
+            "session": "session-2 (2026-11-09)",
+            "text": "Bill: Rent $1,800/month. (updated in session-2 (2026-11-09); was: Bill: Rent $1,650/month, due on day 1.)"
+          },
+          {
+            "id": "4a31a24f-1c1e-45f1-92cc-5671d570cce2",
+            "learned_by": "ledgermind-budget",
+            "session": "session-1 (2026-10-05)",
+            "text": "Income: side business about $900/month (variable)."
+          },
+          {
+            "id": "a08b40f4-7446-4945-b66a-7e5c05f05f9b",
+            "learned_by": "ledgermind-budget",
+            "session": "session-1 (2026-10-05)",
+            "text": "Income: household take-home pay about $4,600/month."
+          }
+        ],
+        "reused_from_other_agents": 0
+      },
+      "savings:emergency-fund": {
+        "decided_by": "ledgermind-savings",
+        "evidence": [
+          {
+            "id": "4a31a24f-1c1e-45f1-92cc-5671d570cce2",
+            "learned_by": "ledgermind-budget",
+            "session": "session-1 (2026-10-05)",
+            "text": "Income: side business about $900/month (variable)."
+          },
+          {
+            "id": "a08b40f4-7446-4945-b66a-7e5c05f05f9b",
+            "learned_by": "ledgermind-budget",
+            "session": "session-1 (2026-10-05)",
+            "text": "Income: household take-home pay about $4,600/month."
+          },
+          {
+            "id": "24d0387a-fdf3-47fb-a014-9c7f2863f6a7",
+            "learned_by": "ledgermind-budget",
+            "session": "session-1 (2026-10-05)",
+            "text": "Bill: Utilities and phone $260/month."
+          },
+          {
+            "id": "fbdd82ba-9a63-45ee-b902-f37722685c18",
+            "learned_by": "ledgermind-budget",
+            "session": "session-1 (2026-10-05)",
+            "text": "Bill: Groceries $700/month."
+          },
+          {
+            "id": "b639c7c6-d38d-4c9b-bbe4-a46e49742cc4",
+            "learned_by": "ledgermind-budget",
+            "session": "session-1 (2026-10-05)",
+            "text": "Bill: Car payment $385/month."
+          },
+          {
+            "id": "8ca8161b-3ed0-47f1-a701-2198d98c9126",
+            "learned_by": "ledgermind-budget",
+            "session": "session-2 (2026-11-09)",
+            "text": "Bill: Rent $1,800/month. (updated in session-2 (2026-11-09); was: Bill: Rent $1,650/month, due on day 1.)"
+          },
+          {
+            "id": "06597fa1-5e5b-4b99-8b41-ce0590f1a1d2",
+            "learned_by": "ledgermind-budget",
+            "session": "session-3 (2026-12-12)",
+            "text": "Bill: Daycare $1,100/month, starting 2027-06-01."
+          },
+          {
+            "id": "a398bc25-ae98-4c65-af57-e2b4f9097c38",
+            "learned_by": "ledgermind-debt",
+            "session": "session-1 (2026-10-05)",
+            "text": "Debt: Student loan balance $11,500 at 5.5% APR, minimum $140/month."
+          },
+          {
+            "id": "69643f07-256f-43de-a634-200bd0b0cc4c",
+            "learned_by": "ledgermind-debt",
+            "session": "session-1 (2026-10-05)",
+            "text": "Debt: Credit card balance $4,800 at 24.99% APR, minimum $120/month."
+          },
+          {
+            "id": "60e75355-db50-41b7-9896-280361a76b38",
+            "learned_by": "ledgermind-savings",
+            "session": "session-1 (2026-10-05)",
+            "text": "Savings: $3,500 in cash savings (as of 2026-10-05)."
+          },
+          {
+            "id": "c32feaf6-3b35-4df8-b7d1-d93d9a6b0e26",
+            "learned_by": "ledgermind-savings",
+            "session": "session-3 (2026-12-12)",
+            "text": "Life event: a baby is expected around 2027-03-01."
+          }
+        ],
+        "reused_from_other_agents": 9
+      },
+      "debt:extra-payment": {
+        "decided_by": "ledgermind-debt",
+        "evidence": [
+          {
+            "id": "a398bc25-ae98-4c65-af57-e2b4f9097c38",
+            "learned_by": "ledgermind-debt",
+            "session": "session-1 (2026-10-05)",
+            "text": "Debt: Student loan balance $11,500 at 5.5% APR, minimum $140/month."
+          },
+          {
+            "id": "69643f07-256f-43de-a634-200bd0b0cc4c",
+            "learned_by": "ledgermind-debt",
+            "session": "session-1 (2026-10-05)",
+            "text": "Debt: Credit card balance $4,800 at 24.99% APR, minimum $120/month."
+          },
+          {
+            "id": "7a8708fb-ad9c-4997-9565-a3cb3c620a4b",
+            "learned_by": "ledgermind-debt",
+            "session": "session-2 (2026-11-09)",
+            "text": "Preference: pay the highest-interest debt first (avalanche method)."
+          }
+        ],
+        "reused_from_other_agents": 0
+      },
+      "savings:prefund-daycare": {
+        "decided_by": "ledgermind-savings",
+        "evidence": [
+          {
+            "id": "06597fa1-5e5b-4b99-8b41-ce0590f1a1d2",
+            "learned_by": "ledgermind-budget",
+            "session": "session-3 (2026-12-12)",
+            "text": "Bill: Daycare $1,100/month, starting 2027-06-01."
+          },
+          {
+            "id": "4a31a24f-1c1e-45f1-92cc-5671d570cce2",
+            "learned_by": "ledgermind-budget",
+            "session": "session-1 (2026-10-05)",
+            "text": "Income: side business about $900/month (variable)."
+          },
+          {
+            "id": "a08b40f4-7446-4945-b66a-7e5c05f05f9b",
+            "learned_by": "ledgermind-budget",
+            "session": "session-1 (2026-10-05)",
+            "text": "Income: household take-home pay about $4,600/month."
+          },
+          {
+            "id": "c32feaf6-3b35-4df8-b7d1-d93d9a6b0e26",
+            "learned_by": "ledgermind-savings",
+            "session": "session-3 (2026-12-12)",
+            "text": "Life event: a baby is expected around 2027-03-01."
+          }
+        ],
+        "reused_from_other_agents": 3
+      },
+      "goals:house-down-payment": {
+        "decided_by": "ledgermind-goals",
+        "evidence": [
+          {
+            "id": "6b0021f4-01d0-4aa1-9425-9cb870ae34cd",
+            "learned_by": "ledgermind-goals",
+            "session": "session-1 (2026-10-05)",
+            "text": "Goal: save $6,000 for house down payment by 2027-12-01."
+          }
+        ],
+        "reused_from_other_agents": 0
+      }
+    }
+  },
+  "reuseByTurn": [
+    {
+      "session": "session-1",
+      "date": "2026-10-05",
+      "summary": {
+        "step": "shared_memory",
+        "evidence_memories": 13,
+        "reused_from_other_agents": 8,
+        "handoffs": [
+          "ledgermind-budget -> ledgermind-savings",
+          "ledgermind-debt -> ledgermind-savings"
+        ]
+      },
+      "byRecommendation": {
+        "budget:trim-variable": {
+          "decided_by": "ledgermind-budget",
+          "evidence": [
+            {
+              "id": "0bda45f0-22f0-4850-8d8e-1a8e173eb75b",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Spending: Everyday variable spending (gas, dining, other) $900/month."
+            }
+          ],
+          "reused_from_other_agents": 0
+        },
+        "savings:emergency-fund": {
+          "decided_by": "ledgermind-savings",
+          "evidence": [
+            {
+              "id": "4a31a24f-1c1e-45f1-92cc-5671d570cce2",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Income: side business about $900/month (variable)."
+            },
+            {
+              "id": "a08b40f4-7446-4945-b66a-7e5c05f05f9b",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Income: household take-home pay about $4,600/month."
+            },
+            {
+              "id": "24d0387a-fdf3-47fb-a014-9c7f2863f6a7",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Bill: Utilities and phone $260/month."
+            },
+            {
+              "id": "fbdd82ba-9a63-45ee-b902-f37722685c18",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Bill: Groceries $700/month."
+            },
+            {
+              "id": "b639c7c6-d38d-4c9b-bbe4-a46e49742cc4",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Bill: Car payment $385/month."
+            },
+            {
+              "id": "8ca8161b-3ed0-47f1-a701-2198d98c9126",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Bill: Rent $1,650/month, due on day 1."
+            },
+            {
+              "id": "a398bc25-ae98-4c65-af57-e2b4f9097c38",
+              "learned_by": "ledgermind-debt",
+              "session": "session-1 (2026-10-05)",
+              "text": "Debt: Student loan balance $11,500 at 5.5% APR, minimum $140/month."
+            },
+            {
+              "id": "69643f07-256f-43de-a634-200bd0b0cc4c",
+              "learned_by": "ledgermind-debt",
+              "session": "session-1 (2026-10-05)",
+              "text": "Debt: Credit card balance $4,800 at 24.99% APR, minimum $120/month."
+            },
+            {
+              "id": "60e75355-db50-41b7-9896-280361a76b38",
+              "learned_by": "ledgermind-savings",
+              "session": "session-1 (2026-10-05)",
+              "text": "Savings: $3,500 in cash savings (as of 2026-10-05)."
+            }
+          ],
+          "reused_from_other_agents": 8
+        },
+        "debt:extra-payment": {
+          "decided_by": "ledgermind-debt",
+          "evidence": [
+            {
+              "id": "a398bc25-ae98-4c65-af57-e2b4f9097c38",
+              "learned_by": "ledgermind-debt",
+              "session": "session-1 (2026-10-05)",
+              "text": "Debt: Student loan balance $11,500 at 5.5% APR, minimum $140/month."
+            },
+            {
+              "id": "69643f07-256f-43de-a634-200bd0b0cc4c",
+              "learned_by": "ledgermind-debt",
+              "session": "session-1 (2026-10-05)",
+              "text": "Debt: Credit card balance $4,800 at 24.99% APR, minimum $120/month."
+            }
+          ],
+          "reused_from_other_agents": 0
+        },
+        "goals:house-down-payment": {
+          "decided_by": "ledgermind-goals",
+          "evidence": [
+            {
+              "id": "6b0021f4-01d0-4aa1-9425-9cb870ae34cd",
+              "learned_by": "ledgermind-goals",
+              "session": "session-1 (2026-10-05)",
+              "text": "Goal: save $6,000 for house down payment by 2027-12-01."
+            }
+          ],
+          "reused_from_other_agents": 0
+        }
+      }
+    },
+    {
+      "session": "session-2",
+      "date": "2026-11-09",
+      "summary": {
+        "step": "shared_memory",
+        "evidence_memories": 17,
+        "reused_from_other_agents": 8,
+        "handoffs": [
+          "ledgermind-budget -> ledgermind-savings",
+          "ledgermind-debt -> ledgermind-savings"
+        ]
+      },
+      "byRecommendation": {
+        "budget:housing-check": {
+          "decided_by": "ledgermind-budget",
+          "evidence": [
+            {
+              "id": "8ca8161b-3ed0-47f1-a701-2198d98c9126",
+              "learned_by": "ledgermind-budget",
+              "session": "session-2 (2026-11-09)",
+              "text": "Bill: Rent $1,800/month. (updated in session-2 (2026-11-09); was: Bill: Rent $1,650/month, due on day 1.)"
+            },
+            {
+              "id": "4a31a24f-1c1e-45f1-92cc-5671d570cce2",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Income: side business about $900/month (variable)."
+            },
+            {
+              "id": "a08b40f4-7446-4945-b66a-7e5c05f05f9b",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Income: household take-home pay about $4,600/month."
+            }
+          ],
+          "reused_from_other_agents": 0
+        },
+        "budget:trim-variable": {
+          "decided_by": "ledgermind-budget",
+          "evidence": [
+            {
+              "id": "0bda45f0-22f0-4850-8d8e-1a8e173eb75b",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Spending: Everyday variable spending (gas, dining, other) $900/month."
+            }
+          ],
+          "reused_from_other_agents": 0
+        },
+        "savings:emergency-fund": {
+          "decided_by": "ledgermind-savings",
+          "evidence": [
+            {
+              "id": "4a31a24f-1c1e-45f1-92cc-5671d570cce2",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Income: side business about $900/month (variable)."
+            },
+            {
+              "id": "a08b40f4-7446-4945-b66a-7e5c05f05f9b",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Income: household take-home pay about $4,600/month."
+            },
+            {
+              "id": "24d0387a-fdf3-47fb-a014-9c7f2863f6a7",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Bill: Utilities and phone $260/month."
+            },
+            {
+              "id": "fbdd82ba-9a63-45ee-b902-f37722685c18",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Bill: Groceries $700/month."
+            },
+            {
+              "id": "b639c7c6-d38d-4c9b-bbe4-a46e49742cc4",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Bill: Car payment $385/month."
+            },
+            {
+              "id": "8ca8161b-3ed0-47f1-a701-2198d98c9126",
+              "learned_by": "ledgermind-budget",
+              "session": "session-2 (2026-11-09)",
+              "text": "Bill: Rent $1,800/month. (updated in session-2 (2026-11-09); was: Bill: Rent $1,650/month, due on day 1.)"
+            },
+            {
+              "id": "a398bc25-ae98-4c65-af57-e2b4f9097c38",
+              "learned_by": "ledgermind-debt",
+              "session": "session-1 (2026-10-05)",
+              "text": "Debt: Student loan balance $11,500 at 5.5% APR, minimum $140/month."
+            },
+            {
+              "id": "69643f07-256f-43de-a634-200bd0b0cc4c",
+              "learned_by": "ledgermind-debt",
+              "session": "session-1 (2026-10-05)",
+              "text": "Debt: Credit card balance $4,800 at 24.99% APR, minimum $120/month."
+            },
+            {
+              "id": "60e75355-db50-41b7-9896-280361a76b38",
+              "learned_by": "ledgermind-savings",
+              "session": "session-1 (2026-10-05)",
+              "text": "Savings: $3,500 in cash savings (as of 2026-10-05)."
+            }
+          ],
+          "reused_from_other_agents": 8
+        },
+        "debt:extra-payment": {
+          "decided_by": "ledgermind-debt",
+          "evidence": [
+            {
+              "id": "a398bc25-ae98-4c65-af57-e2b4f9097c38",
+              "learned_by": "ledgermind-debt",
+              "session": "session-1 (2026-10-05)",
+              "text": "Debt: Student loan balance $11,500 at 5.5% APR, minimum $140/month."
+            },
+            {
+              "id": "69643f07-256f-43de-a634-200bd0b0cc4c",
+              "learned_by": "ledgermind-debt",
+              "session": "session-1 (2026-10-05)",
+              "text": "Debt: Credit card balance $4,800 at 24.99% APR, minimum $120/month."
+            },
+            {
+              "id": "7a8708fb-ad9c-4997-9565-a3cb3c620a4b",
+              "learned_by": "ledgermind-debt",
+              "session": "session-2 (2026-11-09)",
+              "text": "Preference: pay the highest-interest debt first (avalanche method)."
+            }
+          ],
+          "reused_from_other_agents": 0
+        },
+        "goals:house-down-payment": {
+          "decided_by": "ledgermind-goals",
+          "evidence": [
+            {
+              "id": "6b0021f4-01d0-4aa1-9425-9cb870ae34cd",
+              "learned_by": "ledgermind-goals",
+              "session": "session-1 (2026-10-05)",
+              "text": "Goal: save $6,000 for house down payment by 2027-12-01."
+            }
+          ],
+          "reused_from_other_agents": 0
+        }
+      }
+    },
+    {
+      "session": "session-3",
+      "date": "2026-12-12",
+      "summary": {
+        "step": "shared_memory",
+        "evidence_memories": 22,
+        "reused_from_other_agents": 12,
+        "handoffs": [
+          "ledgermind-budget -> ledgermind-savings",
+          "ledgermind-debt -> ledgermind-savings"
+        ]
+      },
+      "byRecommendation": {
+        "budget:housing-check": {
+          "decided_by": "ledgermind-budget",
+          "evidence": [
+            {
+              "id": "8ca8161b-3ed0-47f1-a701-2198d98c9126",
+              "learned_by": "ledgermind-budget",
+              "session": "session-2 (2026-11-09)",
+              "text": "Bill: Rent $1,800/month. (updated in session-2 (2026-11-09); was: Bill: Rent $1,650/month, due on day 1.)"
+            },
+            {
+              "id": "4a31a24f-1c1e-45f1-92cc-5671d570cce2",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Income: side business about $900/month (variable)."
+            },
+            {
+              "id": "a08b40f4-7446-4945-b66a-7e5c05f05f9b",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Income: household take-home pay about $4,600/month."
+            }
+          ],
+          "reused_from_other_agents": 0
+        },
+        "savings:emergency-fund": {
+          "decided_by": "ledgermind-savings",
+          "evidence": [
+            {
+              "id": "4a31a24f-1c1e-45f1-92cc-5671d570cce2",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Income: side business about $900/month (variable)."
+            },
+            {
+              "id": "a08b40f4-7446-4945-b66a-7e5c05f05f9b",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Income: household take-home pay about $4,600/month."
+            },
+            {
+              "id": "24d0387a-fdf3-47fb-a014-9c7f2863f6a7",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Bill: Utilities and phone $260/month."
+            },
+            {
+              "id": "fbdd82ba-9a63-45ee-b902-f37722685c18",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Bill: Groceries $700/month."
+            },
+            {
+              "id": "b639c7c6-d38d-4c9b-bbe4-a46e49742cc4",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Bill: Car payment $385/month."
+            },
+            {
+              "id": "8ca8161b-3ed0-47f1-a701-2198d98c9126",
+              "learned_by": "ledgermind-budget",
+              "session": "session-2 (2026-11-09)",
+              "text": "Bill: Rent $1,800/month. (updated in session-2 (2026-11-09); was: Bill: Rent $1,650/month, due on day 1.)"
+            },
+            {
+              "id": "06597fa1-5e5b-4b99-8b41-ce0590f1a1d2",
+              "learned_by": "ledgermind-budget",
+              "session": "session-3 (2026-12-12)",
+              "text": "Bill: Daycare $1,100/month, starting 2027-06-01."
+            },
+            {
+              "id": "a398bc25-ae98-4c65-af57-e2b4f9097c38",
+              "learned_by": "ledgermind-debt",
+              "session": "session-1 (2026-10-05)",
+              "text": "Debt: Student loan balance $11,500 at 5.5% APR, minimum $140/month."
+            },
+            {
+              "id": "69643f07-256f-43de-a634-200bd0b0cc4c",
+              "learned_by": "ledgermind-debt",
+              "session": "session-1 (2026-10-05)",
+              "text": "Debt: Credit card balance $4,800 at 24.99% APR, minimum $120/month."
+            },
+            {
+              "id": "60e75355-db50-41b7-9896-280361a76b38",
+              "learned_by": "ledgermind-savings",
+              "session": "session-1 (2026-10-05)",
+              "text": "Savings: $3,500 in cash savings (as of 2026-10-05)."
+            },
+            {
+              "id": "c32feaf6-3b35-4df8-b7d1-d93d9a6b0e26",
+              "learned_by": "ledgermind-savings",
+              "session": "session-3 (2026-12-12)",
+              "text": "Life event: a baby is expected around 2027-03-01."
+            }
+          ],
+          "reused_from_other_agents": 9
+        },
+        "debt:extra-payment": {
+          "decided_by": "ledgermind-debt",
+          "evidence": [
+            {
+              "id": "a398bc25-ae98-4c65-af57-e2b4f9097c38",
+              "learned_by": "ledgermind-debt",
+              "session": "session-1 (2026-10-05)",
+              "text": "Debt: Student loan balance $11,500 at 5.5% APR, minimum $140/month."
+            },
+            {
+              "id": "69643f07-256f-43de-a634-200bd0b0cc4c",
+              "learned_by": "ledgermind-debt",
+              "session": "session-1 (2026-10-05)",
+              "text": "Debt: Credit card balance $4,800 at 24.99% APR, minimum $120/month."
+            },
+            {
+              "id": "7a8708fb-ad9c-4997-9565-a3cb3c620a4b",
+              "learned_by": "ledgermind-debt",
+              "session": "session-2 (2026-11-09)",
+              "text": "Preference: pay the highest-interest debt first (avalanche method)."
+            }
+          ],
+          "reused_from_other_agents": 0
+        },
+        "savings:prefund-daycare": {
+          "decided_by": "ledgermind-savings",
+          "evidence": [
+            {
+              "id": "06597fa1-5e5b-4b99-8b41-ce0590f1a1d2",
+              "learned_by": "ledgermind-budget",
+              "session": "session-3 (2026-12-12)",
+              "text": "Bill: Daycare $1,100/month, starting 2027-06-01."
+            },
+            {
+              "id": "4a31a24f-1c1e-45f1-92cc-5671d570cce2",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Income: side business about $900/month (variable)."
+            },
+            {
+              "id": "a08b40f4-7446-4945-b66a-7e5c05f05f9b",
+              "learned_by": "ledgermind-budget",
+              "session": "session-1 (2026-10-05)",
+              "text": "Income: household take-home pay about $4,600/month."
+            },
+            {
+              "id": "c32feaf6-3b35-4df8-b7d1-d93d9a6b0e26",
+              "learned_by": "ledgermind-savings",
+              "session": "session-3 (2026-12-12)",
+              "text": "Life event: a baby is expected around 2027-03-01."
+            }
+          ],
+          "reused_from_other_agents": 3
+        },
+        "goals:house-down-payment": {
+          "decided_by": "ledgermind-goals",
+          "evidence": [
+            {
+              "id": "6b0021f4-01d0-4aa1-9425-9cb870ae34cd",
+              "learned_by": "ledgermind-goals",
+              "session": "session-1 (2026-10-05)",
+              "text": "Goal: save $6,000 for house down payment by 2027-12-01."
+            }
+          ],
+          "reused_from_other_agents": 0
+        }
+      }
+    }
+  ],
+  "mekoToolCalls": {
+    "conversation_create": 6,
+    "datapack_list": 1,
+    "datapack_create": 1,
+    "knowledgebase_upload_file": 2,
+    "context_search": 6,
+    "memory_get_all": 22,
+    "memory_add": 20,
+    "conversation_add_message": 6,
+    "knowledgebase_search": 25,
+    "artifact_put": 3,
+    "memory_update": 1
+  }
 }
