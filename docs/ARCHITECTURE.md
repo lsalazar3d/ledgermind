@@ -42,8 +42,15 @@ flowchart LR
 
 Shared knowledge (planning rules, life-event playbook) lives in the datapack knowledge base and is cited, not copied into every prompt.
 
+## Shared memory and agent attribution
+* Facts extracted by the coordinator are routed to an owner agent: income, bills, spending and guardrails → `ledgermind-budget`; debts and debt-method preference → `ledgermind-debt`; savings and life events → `ledgermind-savings`; goals → `ledgermind-goals`; deadlines → `ledgermind-reminders`; plan decisions → `ledgermind-coordinator`.
+* The owner writes the memory with its own `agent_id`, and the memory tag stores `learned_by` (plus `updated_by` when a later session changes it). Local Meko only lets the writing agent update a memory, so updates are sent as the original writer while the tag records who made the change.
+* Each plan trace lists, per recommendation, the deciding agent and the `learned_by` agent and session of every evidence memory. The summary counts evidence learned by a different agent and lists the handoffs.
+* Without shared memory, the planner runs once per specialist on only the memories that specialist learned, and keeps that specialist's own output.
+
 ## Two interchangeable backends
 * **Meko Cloud** (`MEKO_API_KEY` + `MEKO_DATAPACK_ID`): `src/stores/meko-mcp.js` speaks MCP Streamable HTTP (JSON-RPC) to `https://mcp.mekodata.ai/mcp`.
+* **Local open-source Meko** (`MEKO_LOCAL=1`): the same MCP client talks to `http://127.0.0.1:7777/mcp` with the local token. Local Meko stores data in **SQLite (sqlite-vec)**, not YugabyteDB. `scripts/verify-real-meko.js` checks the full scenario against it.
 * **Offline sandbox** (no keys): `src/stores/local-meko.js` implements the same tool names and argument shapes over a local JSON file with hashed bag-of-words embeddings and hybrid (semantic + keyword + entity) scoring. It exists so anyone can run the demo with no account. It is not Meko.
 
 Both pass the same agent code path; `test/meko-mcp.test.js` runs a full turn through the MCP client against a fake MCP server.

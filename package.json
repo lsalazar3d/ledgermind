@@ -12,7 +12,9 @@
     "test": "node --test test/*.test.js",
     "demo": "node scripts/demo-sessions.js",
     "meko:setup": "node scripts/meko-setup.js",
-    "check": "node scripts/check-ui.js"
+    "check": "node scripts/check-ui.js",
+    "verify:meko": "node scripts/verify-real-meko.js",
+    "test:real-meko": "node --test test/real-meko.test.js"
   },
   "license": "Apache-2.0"
 }

@@ -2,8 +2,10 @@
 
 **Hackathon:** ContextCon: Remember Everything (hosted by YugabyteDB, on HackerEarth)
 **Theme to select:** Financial planning
+
+> **Theme mismatch (Dec 16, 2026):** the submission published on HackerEarth on Dec 13 is filed under Challenge 1, *Coding agents and ADLC*. LedgerMind is a bilingual household financial planner with specialist budget, debt, savings, goals and reminders agents. It matches Challenge 5, *Financial planning* ("The Planner That Remembers"): remember the person, plan across areas with specialist agents sharing one context, adapt to a life event, and explain the advice. Challenge 1 is about coding agents sharing project standards across Claude Code, Cursor and Codex, which LedgerMind does not do. **Recommendation: keep/select Financial planning** and change the theme on the existing submission when it is next edited. The HackerEarth submission has not been edited.
 **Team:** AI Machine Solutions LLC (team of 1)
-**Deadline:** the page lists the hackathon as Nov 7, 2026 – Jan 17, 2027, 8:30 AM – 12:30 PM America/New_York, so treat **Jan 17, 2027, 12:30 PM ET** as the cutoff and publish earlier. Submissions can be edited until the deadline.
+**Deadline:** the page lists the hackathon as Nov 7, 2026 – Jan 17, 2027, 8:30 AM – 12:30 PM America/New_York, Submissions close **Jan 17, 2027, 11:59 PM PT (Jan 18, 2:59 AM ET)**; publish earlier. Submissions can be edited until the deadline.
 
 ---
 
@@ -105,9 +107,17 @@ Context per turn, estimated at about 4 characters per token: in session 3 the re
 * Architecture: `docs/ARCHITECTURE.md` · Presentation outline: `docs/PRESENTATION.md` · Screenshots: `docs/*.png` · Demo run: `docs/demo-run.json`
 * Presentation (8 slides): [`docs/ledgermind-contextcon-v1.pptx`](docs/ledgermind-contextcon-v1.pptx) · PDF: [`docs/ledgermind-contextcon-v1.pdf`](docs/ledgermind-contextcon-v1.pdf)
 
+## Real Meko run (Dec 16, 2026)
+LedgerMind now runs against **real local open-source Meko** (release 1.20261215.0, MCP at `http://127.0.0.1:7777/mcp`), not only the mock. `MEKO_LOCAL=1 npm run verify:meko` passes 18/18 checks: connection, datapack, knowledge upload, the 3-session scenario with the same replies as the sandbox, memories persisted and read back from Meko, every memory tagged with the agent that learned it, decision traces stored with reasoning and cross-agent reuse, `context_search` hits, knowledge-base citations, plan artifacts, and the with/without shared-memory comparison. Local Meko stores data in **SQLite (sqlite-vec)**, not YugabyteDB; Meko Cloud is the YugabyteDB-backed deployment. No Meko Cloud account was used.
+
+## Shared memory (Best Use of Shared Memory award)
+* Each fact is written by its owner specialist under that agent's `agent_id`, and the memory tag stores `learned_by` (and `updated_by` after changes).
+* Each plan trace records, per recommendation, the deciding agent and which agent learned each evidence memory, plus the handoffs (e.g. `ledgermind-budget -> ledgermind-savings`). In session 3, 12 of 22 evidence memories were learned by a different agent.
+* `npm run demo` prints a shared-memory view (memory → agent that learned it → agents that reused it) and compares **with shared memory** (5 recommendations) against **without shared memory**, where each specialist sees only its own memories (1 recommendation).
+
 ## What's done vs. what's left
-Done: working app, Memory Inspector, 20 passing tests, Meko MCP client (tested against a mock MCP server), offline sandbox, docs, screenshots.
-Not done yet: (a) a live run against **real** Meko Cloud (needs a Meko account + API key); (b) a public demo URL (the Vercel team `cdl-compare` is at its 200-project Hobby limit); (c) the demo video. The public GitHub repo (https://github.com/lsalazar3d/ledgermind) and the 8-slide presentation (`docs/ledgermind-contextcon-v1.pptx` / `.pdf`) are done.
+Done: working app, Memory Inspector, passing tests (including shared-memory tests), Meko MCP client verified against **real local Meko**, offline sandbox, docs, screenshots, public demo URL (https://ledgermind-demo.lsalazar3d.workers.dev, sandbox backend), demo video file (`docs/ledgermind-demo.mp4`, 3:08).
+Left: (a) optional run against Meko Cloud (needs a free Meko account + API key); (b) upload the demo video and add its URL; (c) fix the theme on the published submission if Luis agrees; (d) merge the `meko-real` branch and redeploy the demo if wanted. The public GitHub repo (https://github.com/lsalazar3d/ledgermind) and the 8-slide presentation (`docs/ledgermind-contextcon-v1.pptx` / `.pdf`) are done.
 
 ## Minimal checklist for Luis
 1. **HackerEarth:** sign in and click *Register* on the ContextCon page (free).
